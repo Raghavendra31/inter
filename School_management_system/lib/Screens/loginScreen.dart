@@ -9,6 +9,7 @@ import 'package:school/customWidgets/loginCustomWidgets/userTypeSelection.dart';
 import 'package:school/customWidgets/snackBar.dart';
 
 
+
 class LoginPage extends StatefulWidget {
   @override
   _LoginPageState createState() => _LoginPageState();

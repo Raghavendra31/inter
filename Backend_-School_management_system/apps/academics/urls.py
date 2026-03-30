@@ -6,6 +6,7 @@ from .views import (
     SportsGroupListCreateAPIView,
     HouseGroupListCreateAPIView,
     AcademicDashboardAPIView,
+    AcademicOfficerSignupAPIView,
 )
 
 urlpatterns = [
@@ -22,4 +23,6 @@ urlpatterns = [
 
     # Dashboard
     path("dashboard/", AcademicDashboardAPIView.as_view()),
+
+    path("signup/", AcademicOfficerSignupAPIView.as_view()),
 ]

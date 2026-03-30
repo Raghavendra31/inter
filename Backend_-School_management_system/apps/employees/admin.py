@@ -15,7 +15,5 @@ class EmployeeAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'role', 'department', 'is_active')
     list_filter = ('role', 'department', 'is_active')
     search_fields = ('user__full_name', 'user__email')
-    
-    
 
 

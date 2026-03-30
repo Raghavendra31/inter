@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
 from .models import EmployeeProfile
+from django.contrib.auth.hashers import make_password
 
 User = get_user_model()
 
@@ -78,3 +79,29 @@ class EmployeeSerializer(serializers.ModelSerializer):
         return super().update(instance, validated_data)
 
 
+class AcademicOfficerSignupSerializer(serializers.Serializer):
+    full_name = serializers.CharField()
+    email = serializers.EmailField()
+    phone = serializers.CharField()
+    password = serializers.CharField()
+    department = serializers.CharField()
+    gender = serializers.CharField()
+
+    def create(self, validated_data):
+        user = User.objects.create_user(
+            email=validated_data['email'],
+            password=validated_data['password'],
+            full_name=validated_data['full_name'],
+            phone=validated_data['phone'],
+            role='employee',
+            is_approved=False
+        )
+
+        profile = EmployeeProfile.objects.create(
+            user=user,
+            department=validated_data['department'],
+            gender=validated_data['gender'],
+            is_active=False
+        )
+
+        return profile

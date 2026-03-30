@@ -7,16 +7,16 @@ plugins {
 
 android {
     namespace = "com.example.school"
-    compileSdk = 35  // Explicitly set to Android 14
+    compileSdk = 36  // Explicitly set to Android 14
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = "17" // Fixed: Clean string version
     }
 
     defaultConfig {
@@ -25,7 +25,7 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion  // Minimum recommended for modern apps
-        targetSdk = 34  // Explicitly set to Android 14
+        targetSdk = 35  // Explicitly set to Android 14
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

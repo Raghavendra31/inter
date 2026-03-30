@@ -359,7 +359,39 @@ class ApiService {
     await prefs.setString(_accessTokenKey, tokens.accessToken);
     await prefs.setString(_refreshTokenKey, tokens.refreshToken);
   }
+  // ================= Academic Officer Signup =================
+  static Future<http.Response> academicSignup({
+    required String fullName,
+    required String email,
+    required String phone,
+    required String password,
+  }) async {
+    return await http.post(
+      Uri.parse("$_baseUrl/academic/signup/"),
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode({
+        "full_name": fullName,
+        "email": email,
+       "phone": phone,
+        "password": password,
+      }),
+    );
+  }
 
+// ================= Academic Officer Login =================
+static Future<http.Response> academicLogin({
+  required String email,
+  required String password,
+}) async {
+  return await http.post(
+    Uri.parse("$_baseUrl/academic/login/"),
+    headers: {"Content-Type": "application/json"},
+    body: jsonEncode({
+      "email": email,
+      "password": password,
+    }),
+  );
+}
   // Save user data to storage
   Future<void> _saveUserData(User user) async {
     final prefs = await SharedPreferences.getInstance();

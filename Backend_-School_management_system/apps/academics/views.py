@@ -4,6 +4,8 @@ from rest_framework.response import Response
 
 from apps.schoolclassesmanage.models import SchoolClass
 from apps.teachers.models import TeacherProfile
+from apps.users.serializers import RegisterUserSerializer
+from rest_framework.permissions import AllowAny
 
 from .models import Subject, SportsGroup, HouseGroup
 from .serializers import (
@@ -81,3 +83,24 @@ class AcademicDashboardAPIView(APIView):
         }
         serializer = AcademicDashboardSerializer(data)
         return Response(serializer.data)
+
+
+class AcademicOfficerSignupAPIView(generics.CreateAPIView):
+    serializer_class = RegisterUserSerializer
+    permission_classes = [AllowAny]
+
+    def create(self, request, *args, **kwargs):
+        data = request.data.copy()
+        data['role'] = 'academic_officer'
+        if 'name' in data:
+            data['full_name'] = data['name']
+        
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        
+        return Response({
+            "message": "Academic Officer account created successfully. Please wait for admin approval.",
+            "user_id": user.id,
+            "email": user.email,
+        }, status=status.HTTP_201_CREATED)
