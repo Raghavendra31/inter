@@ -108,4 +108,23 @@ class AdmissionApi {
     print("FINAL SUBMIT RESPONSE: ${res.statusCode}");
     return res.statusCode == 200;
   }
+
+  static Future<List<dynamic>> getPendingAdmissions() async {
+  final url = Uri.parse("$baseUrl/pending-admissions/");
+
+  final res = await http.get(url);
+
+  print("PENDING LIST: ${res.statusCode} | ${res.body}");
+
+  if (res.statusCode == 200) {
+    return jsonDecode(res.body);
+  } else {
+    throw Exception("Failed to load pending admissions");
+  }
+  }
+
+  static Future<int> getPendingAdmissionsCount() async {
+  final data = await getPendingAdmissions();
+  return data.length;
+  }
 }

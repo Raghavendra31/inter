@@ -45,7 +45,7 @@ class AdmissionApplication(models.Model):
         on_delete=models.PROTECT,
         related_name="admission_applications"
     )
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Approved')
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Pending')
     admission_date = models.DateField(null=True)
     student_type = models.CharField(max_length=10, choices=STUDENT_TYPE)
     email = models.EmailField()

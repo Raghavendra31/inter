@@ -221,13 +221,9 @@ class PendingAdmissionListAPIView(generics.ListAPIView):
     serializer_class = PendingAdmissionListSerializer
 
     def get_queryset(self):
-        status_filter = self.request.query_params.get("status", "all")
-        qs = AdmissionApplication.objects.all().order_by("-created_at")
-
-        if status_filter != "all":
-            qs = qs.filter(status=status_filter)
-
-        return qs
+        return AdmissionApplication.objects.filter(
+            status='pending'
+        ).order_by('-created_at')
 
 
 class ConvertAdmissionToStudentAPIView(generics.GenericAPIView):

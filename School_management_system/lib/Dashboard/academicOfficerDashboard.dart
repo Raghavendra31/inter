@@ -7,6 +7,7 @@ import 'package:school/customWidgets/dashboardCustomWidgets/commonImportsDashboa
 import 'package:school/customWidgets/dashboardCustomWidgets/dashboardQuickAction.dart';
 import 'package:school/model/dashboard/adminDashboardModel/employeeModel.dart' show Employee;
 import 'package:school/model/quickActionModel.dart';
+import 'package:school/services/admission_api.dart';
 
 class AcademicOfficerDashboard extends StatefulWidget {
   @override
@@ -14,6 +15,25 @@ class AcademicOfficerDashboard extends StatefulWidget {
 }
 
 class _AcademicOfficerDashboardState extends State<AcademicOfficerDashboard> with TickerProviderStateMixin {
+
+  int pendingAdmissions = 0;
+
+@override
+void initState() {
+  super.initState();
+  loadPendingAdmissions();
+}
+
+void loadPendingAdmissions() async {
+  try {
+    final count = await AdmissionApi.getPendingAdmissionsCount();
+    setState(() {
+      pendingAdmissions = count;
+    });
+  } catch (e) {
+    print("Error loading pending admissions: $e");
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +119,11 @@ class _AcademicOfficerDashboardState extends State<AcademicOfficerDashboard> wit
               icon: Icons.quiz_rounded,
               title: 'Exam Management',
               route: '/academic-officer-exam-management-screen',
+            ),
+            ModernDrawerItem(
+              icon: Icons.chat_bubble,
+              title: "Pending Admissions",
+              route: '/pending-admissions',
             ),
           ],
         ),
@@ -190,6 +215,15 @@ class _AcademicOfficerDashboardState extends State<AcademicOfficerDashboard> wit
       child: Row(
           children: [
             QuickStatCard(
+              title: 'Pending Admissions',
+              value: '23',
+              icon: Icons.pending_rounded,
+              iconColor: Colors.orange,
+              iconBackgroundColor: Colors.orange.shade50,
+              onTap: () =>
+                Navigator.pushNamed(context, '/admin-pending-admission'),
+          ),
+            QuickStatCard(
               title: 'Classes Supervised',
               value: '12',
               icon: Icons.class_rounded,
@@ -245,6 +279,13 @@ class _AcademicOfficerDashboardState extends State<AcademicOfficerDashboard> wit
 
   Widget _buildDashboardGrid(BuildContext context) {
     final items = [
+      DashboardItem(
+        'Pending Admissions',
+        Icons.chat_bubble,
+        Colors.orange,
+            () => Navigator.pushNamed(context, '/admin-pending-admission'),
+        'Review new admission requests',
+      ),
       DashboardItem(
         'Teacher Performance',
         Icons.person_search_rounded,
