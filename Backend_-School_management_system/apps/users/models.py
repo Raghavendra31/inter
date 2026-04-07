@@ -28,9 +28,9 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
         ('academic_officer', 'Academic Officer'),
     ]
     GENDER_CHOICES = [
-        ('male', 'Male'),
-        ('female', 'Female'),
-        ('other', 'Other'),
+        ('Male', 'Male'),
+        ('Female', 'Female'),
+        ('Other', 'Other'),
     ]
     email = models.EmailField(unique=True)
     

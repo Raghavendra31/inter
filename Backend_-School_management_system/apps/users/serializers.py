@@ -8,7 +8,7 @@ class RegisterUserSerializer(serializers.ModelSerializer):
     gender = serializers.ChoiceField(choices=CustomUser.GENDER_CHOICES)
     dob = serializers.DateField(required=False)
     address = serializers.CharField(required=False)
-    profile_picture = serializers.ImageField(required=True)
+    profile_picture = serializers.ImageField(required=False, allow_null=True)
 
     phone = serializers.CharField(max_length=15, required=False)
     role = serializers.ChoiceField(choices=CustomUser.ROLE_CHOICES, default="student")

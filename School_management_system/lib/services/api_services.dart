@@ -367,7 +367,7 @@ class ApiService {
     required String password,
   }) async {
     return await http.post(
-      Uri.parse("$_baseUrl/academic/signup/"),
+      Uri.parse("$_baseUrl/academics/signup/"),
       headers: {"Content-Type": "application/json"},
       body: jsonEncode({
         "full_name": fullName,
@@ -384,7 +384,7 @@ static Future<http.Response> academicLogin({
   required String password,
 }) async {
   return await http.post(
-    Uri.parse("$_baseUrl/academic/login/"),
+    Uri.parse("$_baseUrl/academics/login/"),
     headers: {"Content-Type": "application/json"},
     body: jsonEncode({
       "email": email,
@@ -687,7 +687,7 @@ static Future<http.Response> academicLogin({
   }) async {
     return await _makeRequest<Map<String, dynamic>>(
       'POST',
-      '/users/signup/academic-officer/',
+      '/academics/signup/',
       body: {
         'email': email,
         'full_name': fullName,
@@ -716,7 +716,7 @@ static Future<http.Response> academicLogin({
   }) async {
     return await _makeRequest<Map<String, dynamic>>(
       'POST',
-      '/users/signup/admin/',
+      '/users/signup/',
       body: {
         'email': email,
         'full_name': fullName,

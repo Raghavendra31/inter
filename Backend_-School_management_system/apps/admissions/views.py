@@ -8,6 +8,9 @@ from django.utils.timezone import now
 from django.contrib.auth import get_user_model
 
 from rest_framework.decorators import api_view
+from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
+
+parser_classes = [JSONParser, MultiPartParser, FormParser]
 
 
 from .models import AdmissionApplication
@@ -85,7 +88,7 @@ class ContactAddressView(APIView):
 # STEP 4: UPLOAD DOCUMENTS
 # -------------------------------------------------------------
 class DocumentUploadView(APIView):
-    parser_classes = (MultiPartParser, FormParser)
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     def post(self, request, application_id):
         try:
