@@ -10,12 +10,7 @@ class AdmissionApplicationSerializer(serializers.ModelSerializer):
 class AdmissionStep1Serializer(serializers.ModelSerializer):
     class Meta:
         model = AdmissionApplication
-        fields = [
-            "id", "full_name", "dob", "gender", "nationality",
-            "aadhaar_number", "category", "academic_year",
-            "class_applied", "admission_date", "student_type",
-            "email", "phone"
-        ]
+        fields = ["__all__"]
 
 class ParentGuardianDetailsSerializer(serializers.ModelSerializer):
     class Meta:
@@ -144,26 +139,14 @@ class AdmissionApplicationSerializer(serializers.ModelSerializer):
 
 
 class PendingAdmissionListSerializer(serializers.ModelSerializer):
-    class_applied = serializers.CharField(source="class_applied.name", read_only=True)
-
+    class_applied = serializers.CharField()
     class Meta:
         model = AdmissionApplication
-        fields = [
-            "id",
-            "full_name",
-            "father_name",
-            "phone",
-            "class_applied",
-            "status",
-            "created_at",
-        ]
+        fields = "__all__"
 
 
 class NewApplicantSerializer(serializers.ModelSerializer):
-    class_applied = serializers.SlugRelatedField(
-        slug_field="name",
-        queryset=SchoolClass.objects.all()
-    )
+    class_applied = serializers.CharField()
 
     class Meta:
         model = AdmissionApplication

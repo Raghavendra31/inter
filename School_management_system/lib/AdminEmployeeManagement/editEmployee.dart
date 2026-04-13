@@ -335,9 +335,9 @@ class _EditEmployeePageState extends State<EditEmployeePage> {
   };
 
   final Map<String, String> genders = {
-    'male': 'Male',
-    'female': 'Female',
-    'other': 'Other',
+    'Male': 'Male',
+    'Female': 'Female',
+    'Other': 'Other',
   };
 
   @override

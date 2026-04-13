@@ -6,6 +6,8 @@ import 'package:school/customWidgets/button.dart';
 import 'package:school/customWidgets/pagesMainHeading.dart';
 
 import 'package:school/model/admission/admissionStatusModel.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
 class AdmissionStatusScreen extends StatefulWidget {
   @override
@@ -632,14 +634,21 @@ class _AdmissionStatusScreenState extends State<AdmissionStatusScreen> {
 
   // Validation Methods
   String? _validateAdmissionNumber(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return 'Please enter admission number';
-    }
-    if (value.trim().length < 5) {
-      return 'Please enter a valid admission number';
-    }
-    return null;
+  if (value == null || value.trim().isEmpty) {
+    return 'Please enter Application ID';
   }
+
+  final id = int.tryParse(value.trim());
+  if (id == null) {
+    return 'Application ID must be a number';
+  }
+
+  if (id <= 0) {
+    return 'Invalid Application ID';
+  }
+
+  return null;
+}
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -651,37 +660,47 @@ class _AdmissionStatusScreenState extends State<AdmissionStatusScreen> {
     }
     return null;
   }
+void _showSnack(String msg) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(msg)),
+  );
+}
+  Future<void> _handleTrackApplication() async {
+  if (!_formKey.currentState!.validate()) return;
 
-  void _handleTrackApplication() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
+  setState(() {
+    _isSearching = true;
+    _showStatus = false;
+  });
 
-    setState(() {
-      _isSearching = true;
-      _showStatus = false;
-    });
+  try {
+    final id = _admissionNumberController.text.trim();
 
-    // Simulate API call
-    await Future.delayed(Duration(seconds: 2));
-
-    // Mock data based on search criteria
-    _statusData = AdmissionStatusData(
-      admissionNumber: _searchMethod == 'admission'
-          ? _admissionNumberController.text
-          : 'ADM2025-0001',
-      studentName: 'Aman Singh',
-      classApplied: 'Class 6 – Section A',
-      status: 'Under Review',
-      statusUpdatedOn: 'June 4, 2025',
-      remarks: 'Waiting for TC document upload',
+    final response = await http.get(
+      Uri.parse("http://127.0.0.1:5000/api/admissions/pending-admissions/$id/"),
     );
 
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+
+      setState(() {
+        _statusData = AdmissionStatusData.fromJson(data); // ⭐⭐⭐ THIS WAS MISSING
+        _showStatus = true;
+        _isSearching = false;
+      });
+    } else {
+      setState(() {
+        _isSearching = false;
+      });
+      _showSnack("Application not found");
+    }
+  } catch (e) {
     setState(() {
       _isSearching = false;
-      _showStatus = true;
     });
+    _showSnack("Server error");
   }
+}
 
   @override
   void dispose() {

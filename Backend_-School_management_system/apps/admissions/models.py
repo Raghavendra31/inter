@@ -2,7 +2,7 @@ from django.db import models
 from apps.schoolclassesmanage.models import SchoolClass
 
 CATEGORY_CHOICES = [
-    ('GEN', 'General'),
+    ('General', 'General'),
     ('SC', 'Scheduled Caste'),
     ('ST', 'Scheduled Tribe'),
     ('OBC', 'Other Backward Class'),
@@ -31,6 +31,25 @@ STATS_CHOICES = [
     ('Under Review', 'Under Review'),
     ('Pending Documents', 'Pending Documents'),
 ]
+
+CLASS_APPLIED = [
+    ("Nursery", "Nursery"),
+      ("LKG", "LKG"),
+      ("UKG", "UKG"),
+      ("1", "1"),
+      ("2", "2"),
+      ("3", "3"),
+      ("4", "4"),
+      ("5", "5"),
+      ("6", "6"),
+      ("7", "7"),
+      ("8", "8"),
+      ("9", "9"),
+      ("10", "10"),
+      ("11", "11"),
+      ("12", "12"),
+
+]
 class AdmissionApplication(models.Model):
     # Step 1: Basic Information
     full_name = models.CharField(max_length=100)
@@ -40,11 +59,7 @@ class AdmissionApplication(models.Model):
     aadhaar_number = models.CharField(max_length=12)
     category = models.CharField(max_length=10, choices=CATEGORY_CHOICES)
     academic_year = models.CharField(max_length=9)  # e.g. "2025-26"
-    class_applied = models.ForeignKey(
-        SchoolClass,
-        on_delete=models.PROTECT,
-        related_name="admission_applications"
-    )
+    class_applied = models.CharField(max_length=10, choices=CLASS_APPLIED)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Pending')
     admission_date = models.DateField(null=True)
     student_type = models.CharField(max_length=10, choices=STUDENT_TYPE)

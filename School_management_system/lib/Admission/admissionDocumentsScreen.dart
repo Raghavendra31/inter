@@ -138,7 +138,7 @@ class _AdmissionDocumentsScreenState extends State<AdmissionDocumentsScreen> {
   // ===== UPLOAD DOCUMENTS =====
   Future<void> _uploadDocuments() async {
     var url = Uri.parse(
-      "http://your-backend-url.com/api/admission/documents/${widget.applicationId}/",
+      "http://127.0.0.1:5000/api/admissions/documents/${widget.applicationId}/",
     );
 
     var request = http.MultipartRequest("POST", url);

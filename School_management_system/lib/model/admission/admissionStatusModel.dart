@@ -1,4 +1,3 @@
-// Data Model
 class AdmissionStatusData {
   final String admissionNumber;
   final String studentName;
@@ -15,4 +14,15 @@ class AdmissionStatusData {
     required this.statusUpdatedOn,
     required this.remarks,
   });
+
+  factory AdmissionStatusData.fromJson(Map<String, dynamic> json) {
+    return AdmissionStatusData(
+      admissionNumber: json['id'].toString(),
+      studentName: json['full_name'] ?? '',
+      classApplied: json['class_applied'] ?? '',
+      status: json['status'] ?? '',
+      statusUpdatedOn: json['created_at'] ?? '',
+      remarks: '', // you can add later if backend sends
+    );
+  }
 }

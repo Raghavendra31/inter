@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:school/AdminDashboardPages/documentDetails.dart';
 import 'package:school/customWidgets/commonCustomWidget/commonMainInput.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
 class PendingAdmissionsPage extends StatefulWidget {
   const PendingAdmissionsPage({Key? key}) : super(key: key);
@@ -8,75 +10,20 @@ class PendingAdmissionsPage extends StatefulWidget {
   @override
   State<PendingAdmissionsPage> createState() => _PendingAdmissionsPageState();
 }
-
+//bool _isLoading = false;
+ // String _selectedFilter = 'All';
 class _PendingAdmissionsPageState extends State<PendingAdmissionsPage> {
-  bool _isLoading = false;
+  bool _isLoading = true;
   String _selectedFilter = 'All';
   final List<String> _filterOptions = ['All', 'New', 'Under Review', 'Pending Documents'];
 
   // Sample data for pending admissions
-  final List<Map<String, dynamic>> _pendingAdmissions = [
-    {
-      'id': 'ADM001',
-      'name': 'John Smith',
-      'grade': 'Grade 10',
-      'submittedDate': '2024-01-15',
-      'status': 'New',
-      'parentName': 'Robert Smith',
-      'phone': '+91 9876543210',
-      'email': 'robert.smith@email.com',
-      'priority': 'High',
-      'interviewDate': null,
-    },
-    {
-      'id': 'ADM002',
-      'name': 'Emma Johnson',
-      'grade': 'Grade 8',
-      'submittedDate': '2024-01-14',
-      'status': 'Under Review',
-      'parentName': 'Michael Johnson',
-      'phone': '+91 9876543211',
-      'email': 'michael.johnson@email.com',
-      'priority': 'Medium',
-      'interviewDate': null,
-    },
-    {
-      'id': 'ADM003',
-      'name': 'Rahul Sharma',
-      'grade': 'Grade 12',
-      'submittedDate': '2024-01-13',
-      'status': 'Pending Documents',
-      'parentName': 'Suresh Sharma',
-      'phone': '+91 9876543212',
-      'email': 'suresh.sharma@email.com',
-      'priority': 'Low',
-      'interviewDate': null,
-    },
-    {
-      'id': 'ADM004',
-      'name': 'Priya Patel',
-      'grade': 'Grade 9',
-      'submittedDate': '2024-01-12',
-      'status': 'New',
-      'parentName': 'Amit Patel',
-      'phone': '+91 9876543213',
-      'email': 'amit.patel@email.com',
-      'priority': 'High',
-      'interviewDate': null,
-    },
-    {
-      'id': 'ADM005',
-      'name': 'David Wilson',
-      'grade': 'Grade 11',
-      'submittedDate': '2024-01-11',
-      'status': 'Under Review',
-      'parentName': 'James Wilson',
-      'phone': '+91 9876543214',
-      'email': 'james.wilson@email.com',
-      'priority': 'Medium',
-      'interviewDate': null,
-    },
-  ];
+  List<Map<String, dynamic>> _pendingAdmissions = [];
+    @override
+  void initState() {
+    super.initState();
+    _loadPendingAdmissions();
+  }
 
   List<Map<String, dynamic>> get _filteredAdmissions {
     if (_selectedFilter == 'All') {
@@ -484,7 +431,41 @@ class _PendingAdmissionsPageState extends State<PendingAdmissionsPage> {
       ),
     );
   }
+  Future<void> _loadPendingAdmissions() async {
+  try {
+    final response = await http.get(
+      Uri.parse("http://127.0.0.1:5000/api/admissions/pending-admissions/"),
+    );
 
+    if (response.statusCode == 200) {
+      final List data = json.decode(response.body);
+
+      setState(() {
+        _pendingAdmissions = data.map<Map<String, dynamic>>((adm) {
+          return {
+            'id': adm['id'].toString(),
+            'name': adm['full_name'] ?? '',
+            'grade': adm['class_applied'] ?? '',
+            'submittedDate': adm['submitted_at'] ?? '',
+            'status': 'New',
+            'parentName': adm['father_name'] ?? '',
+            'phone': adm['mobile_number'] ?? '',
+            'email': adm['email'] ?? '',
+            'priority': 'High',
+            'interviewDate': null,
+          };
+        }).toList();
+
+        _isLoading = false;
+      });
+    } else {
+      setState(() => _isLoading = false);
+    }
+  } catch (e) {
+    print("Error: $e");
+    setState(() => _isLoading = false);
+  }
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(

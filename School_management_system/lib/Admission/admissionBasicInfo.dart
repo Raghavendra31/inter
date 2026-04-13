@@ -366,9 +366,9 @@ class _AdmissionBasicInfoScreenState extends State<AdmissionBasicInfoScreen> {
     }
 
     Map<String, String> classMap = {
-      "Nursery": "nursery",
-      "LKG": "lkg",
-      "UKG": "ukg",
+      "Nursery": "Nursery",
+      "LKG": "LKG",
+      "UKG": "UKG",
       "1": "1",
       "2": "2",
       "3": "3",
@@ -383,19 +383,19 @@ class _AdmissionBasicInfoScreenState extends State<AdmissionBasicInfoScreen> {
       "12": "12",
     };
     Map<String, String> genderMap = {
-      "Male": "male",
-      "Female": "female",
-      "Other": "other",
+      "Male": "Male",
+      "Female": "Female",
+      "Other": "Other",
     };
     Map<String, String> categoryMap = {
-      "General": "GEN",
+      "General": "General",
       "Scheduled Caste": "SC",
       "Scheduled Tribe": "ST",
       "Other Backward Class": "OBC",
       "Economically Weaker Section": "EWS",
     };
 
-    Map<String, String> studentTypeMap = {"New": "new", "Transfer": "transfer"};
+    Map<String, String> studentTypeMap = {"New": "New", "Transfer": "Transfer"};
 
     final payload = {
       "full_name": _nameController.text,
@@ -403,7 +403,7 @@ class _AdmissionBasicInfoScreenState extends State<AdmissionBasicInfoScreen> {
       "gender": genderMap[_selectedGender],
       "nationality": _nationalityController.text,
       "aadhaar_number": _aadharController.text,
-      "category": _selectedCategory,
+      "category": categoryMap[_selectedCategory],
       "academic_year": _selectedAcademicYear,
       "class_applied": classMap[_selectedClass] ?? "GEN",
       "admission_date": formatToBackend(_admissionDateController.text),
@@ -412,7 +412,7 @@ class _AdmissionBasicInfoScreenState extends State<AdmissionBasicInfoScreen> {
       "phone": _phoneController.text,
       "previous_school": _previousSchoolController.text,
     };
-
+print(payload);
     try {
       final result = await AdmissionApi.AdmissionStepOneView(payload);
 

@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 
 class AdmissionApi {
   // IMPORTANT: correct base URL
-  static const baseUrl = "http://127.0.0.1:8000/api/admissions";
+  static const baseUrl = "http://127.0.0.1:5000/api/admissions";
 
   /// -------------------------------
   /// STEP 1 – Basic Info (Start App)

@@ -1,7 +1,6 @@
 from rest_framework import status, generics
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.parsers import MultiPartParser, FormParser
 from django.utils import timezone
 from django.http import FileResponse, HttpResponse
 from django.utils.timezone import now
@@ -9,6 +8,8 @@ from django.contrib.auth import get_user_model
 
 from rest_framework.decorators import api_view
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
+from rest_framework.decorators import api_view
+from .models import AdmissionApplication
 
 parser_classes = [JSONParser, MultiPartParser, FormParser]
 
@@ -225,8 +226,9 @@ class PendingAdmissionListAPIView(generics.ListAPIView):
 
     def get_queryset(self):
         return AdmissionApplication.objects.filter(
-            status='pending'
-        ).order_by('-created_at')
+            is_paid=False,
+            is_submitted=False
+        ).order_by('-submitted_at')
 
 
 class ConvertAdmissionToStudentAPIView(generics.GenericAPIView):
